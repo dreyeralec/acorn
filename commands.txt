@@ -1,0 +1,9 @@
+source .venv/bin/activate - starts python virtual environmet
+sudo systemctl start docker - starts docker
+sudo docker compose up --build -d - starts docker containers from docker.compose, runs in background
+sudo docker ps - view project's running containers
+sudo docker compose logs -f - view logs for running containers
+sudo docker compose down - stop running containers
+sudo systemctl start postgresql - starts postgresql server
+sudo -u postgres psql -d acorn - connect to acorn db from postgres user, opens terminal sql editor
+sudo -u postgres psql -f seed.sql - runs the seed .sql file to create db
