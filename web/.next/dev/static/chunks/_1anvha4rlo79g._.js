@@ -1,0 +1,5 @@
+(globalThis["TURBOPACK_CHUNK_LISTS"] || (globalThis["TURBOPACK_CHUNK_LISTS"] = [])).push({
+    script: typeof document === "object" ? document.currentScript : undefined,
+    chunks: ["static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js","static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_1v--_0ql89znu._.js","static/chunks/0kdb_next_dist_compiled_next-devtools_index_1g_5lfl-xn9o2.js","static/chunks/0kdb_next_dist_compiled_react-dom_cjs_react-dom-client_development_0-r46vn8o-ap4.js","static/chunks/0kdb_next_dist_compiled_react-dom_cjs_react-dom_development_0cjny3aq2lu83.js","static/chunks/0kdb_next_dist_compiled_react-dom_04vq3boplbeov._.js","static/chunks/0kdb_next_dist_compiled_react-server-dom-turbopack_0o7_yxzx6y632._.js","static/chunks/0kdb_next_dist_compiled_1riyp_in18lil._.js","static/chunks/0kdb_next_dist_client_122kl7gxy3cvn._.js","static/chunks/0kdb_next_dist_0z7p4hvn3ldil._.js","static/chunks/0zix_@swc_helpers_cjs_0hi-e474n4mns._.js"],
+    source: "entry"
+});

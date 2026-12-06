@@ -6,3 +6,4 @@ __pycache__/
 records
 /tests
 notes
+.env.local
