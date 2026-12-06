@@ -29,3 +29,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 node_modules
+/web/.next
+/web/node_modules
