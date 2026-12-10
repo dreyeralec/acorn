@@ -5,6 +5,7 @@ __pycache__/
 .venv
 records
 .env.local
+commands
 
 /node_modules
 /.pnp

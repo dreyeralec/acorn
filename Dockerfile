@@ -2,9 +2,9 @@ FROM python:3.13.5-slim
 
 WORKDIR /acorn
 
-COPY py-requirements.txt .
+COPY requirements.txt .
 
-RUN pip install --no-cache-dir -r py-requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
