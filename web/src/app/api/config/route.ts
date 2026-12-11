@@ -9,7 +9,7 @@ export async function GET() {
         return NextResponse.json({ config: data })
     } catch (error) {
         console.error(error)
-        return NextResponse.json({ error: "Database error", status: 500 })
+        return NextResponse.json({ error: "Database error" }, { status: 500 })
     }
 }
 
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ success: true })
     } catch (error) {
         console.error(error)
-        return NextResponse.json({ error: "Error saving config", status: 500 })
+        return NextResponse.json({ error: "Error saving config"}, { status: 500 })
     }
 }
 
