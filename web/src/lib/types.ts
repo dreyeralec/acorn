@@ -1,8 +1,3 @@
-export type AppConfig = {
-    config: Config[]
-    wake_ups: WakeUp[]
-}
-
 export type Config = {
     id: number
     key: string

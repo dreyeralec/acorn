@@ -1,14 +1,12 @@
 import { NextResponse } from "next/server"
 import sql from "../../../database/sql"
+import { Config } from "@/src/lib/types"
 
 export async function GET() {
     try {
-        const [config, wake_ups] = await Promise.all([
-            sql`SELECT * FROM config`,
-            sql`SELECT * FROM config_wake_ups`
-        ])
+        const data = await sql`SELECT * FROM config;`
 
-        return NextResponse.json({ config: config, wake_ups: wake_ups })
+        return NextResponse.json({ config: data })
     } catch (error) {
         console.error(error)
         return NextResponse.json({ error: "Database error", status: 500 })
@@ -17,7 +15,9 @@ export async function GET() {
 
 export async function POST(request: Request) {
     try {
-        const config = await request.json()
+        const data: Config[] = await request.json()
+
+        await WriteToDb(data)
 
         return NextResponse.json({ success: true })
     } catch (error) {
@@ -26,6 +26,10 @@ export async function POST(request: Request) {
     }
 }
 
-async function SaveConfigField(id: number, value: string) {
-    await sql`UPDATE config SET value = ${value} WHERE id = ${id}`
+async function WriteToDb(data: Config[]) {
+    await Promise.all(
+        data.map((c) => sql`UPDATE config
+                            SET value = ${c.value}
+                            WHERE id = ${c.id};`)
+    );
 }
