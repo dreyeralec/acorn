@@ -3,7 +3,7 @@
 import { useState } from "react"
 import ConfigMenu from "./components/config"
 import PasswordMenu from "./components/passwords"
-import Button from "./components/button"
+import Button, { styleType } from "./components/button"
 
 export default function Home() {
     const [passwordOpen, setPasswordOpen] = useState<boolean>(false)
@@ -13,8 +13,8 @@ export default function Home() {
         <div
             className=""
         >
-            <Button label="Passwords" style="" onClick={() => setPasswordOpen(true)}/>
-            <Button label="Config" style="" onClick={() => setConfigOpen(true)}/>
+            <Button label="Passwords" style={styleType.default} onClick={() => setPasswordOpen(true)}/>
+            <Button label="Config" style={styleType.default} onClick={() => setConfigOpen(true)}/>
             {configOpen && <ConfigMenu close={() => setConfigOpen(false)}/>}
             {passwordOpen && <PasswordMenu close={() => setPasswordOpen(false)}/>}
         </div>
