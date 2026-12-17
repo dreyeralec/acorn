@@ -37,16 +37,14 @@ class Config:
 
 
 def _get_port(acc_type: str, environment: str) -> int:
-    if environment == "local":
-        if acc_type == "live":
-            return 4001
-        if acc_type == "paper":
-            return 4002
-    if environment == "container":
-        if acc_type == "live":
-            return 4003
-        if acc_type == "paper":
-            return 4004
+    if environment == "local" and acc_type == "live":
+        return 4001
+    elif environment == "local" and acc_type == "paper":
+        return 4002
+    elif environment == "container" and acc_type == "live":
+        return 4003
+    elif environment == "container" and acc_type == "paper":
+        return 4004
     else:
         raise NotImplementedError(f"No port assigned for: {acc_type} and environment: {environment}")
 
@@ -54,8 +52,10 @@ def _get_port(acc_type: str, environment: str) -> int:
 def _get_host(environment: str) -> str:
     if environment == "local":
         return "127.0.0.1"
-    if environment == "container":
+    elif environment == "container":
         return "ib-gateway"
+    else:
+        raise NotImplementedError(f"No environment configuration for {environment}")
 
 
 def _build_wake_up_events(config: list[dict[str, object]]) -> list[WakeUpEvent]:
