@@ -92,6 +92,7 @@ export default function ConfigMenu({ close }: ConfigMenuParam) {
 
         await saveConfigChanges()
         await saveWakeUpChanges()
+        
         close()
     }
 
@@ -114,8 +115,13 @@ export default function ConfigMenu({ close }: ConfigMenuParam) {
                             General config
                         </h3>
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                            {configFile.map((c: Config) => (
-                                <ConfigCard key={c.id} data={c} stagedChanges={stagedConfigChanges} setStagedChanges={setStagedConfigChanges}/>
+                            {configFile?.map((c: Config) => (
+                                <ConfigCard 
+                                    key={c.id} 
+                                    data={c} 
+                                    stagedChanges={stagedConfigChanges} 
+                                    setStagedChanges={setStagedConfigChanges}
+                                />
                             ))}
                         </div>
                     </section>
@@ -125,9 +131,14 @@ export default function ConfigMenu({ close }: ConfigMenuParam) {
                             Wake up times
                         </h3>
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                            {wakeUpFile.map((w: WakeUp) => (
-                                <WakeUpCard key={w.id} data={w} stagedChanges={stagedWakeUpChanges} setStagedChanges={setStagedWakeUpChanges}/>
-                            ))}
+                            {wakeUpFile?.map((w: WakeUp) => (
+					            <WakeUpCard 
+                                    key={w.id} 
+                                    data={w} 
+                                    stagedChanges={stagedWakeUpChanges} 
+                                    setStagedChanges={setStagedWakeUpChanges}
+                                />
+				            ))}
                         </div>
                     </section>
                 </div>
