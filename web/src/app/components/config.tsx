@@ -2,15 +2,16 @@
 
 import Button, { styleType } from "./button"
 import { useState, useEffect } from "react"
-import { Config, WakeUp} from "@/src/lib/types"
+import { Config, ErrorState, WakeUp} from "@/src/lib/types"
 import ConfigCard from "./config-card"
 import WakeUpCard from "./wake-up-card"
 
 interface ConfigMenuParam {
     close: () => void
+    setError: (e: ErrorState) => void
 }
 
-export default function ConfigMenu({ close }: ConfigMenuParam) {
+export default function ConfigMenu({ close, setError }: ConfigMenuParam) {
     const [configFile, setConfigFile] = useState<Config[]>([])
     const [wakeUpFile, setWakeUpFile] = useState<WakeUp[]>([])
     const [stagedConfigChanges, setStagedConfigChanges] = useState<Config[]>([])
@@ -21,7 +22,7 @@ export default function ConfigMenu({ close }: ConfigMenuParam) {
             const response = await fetch("/api/config")
 
             if (!response.ok) {
-                throw new Error(`Http error ${response.status}`)
+                setError({message: `API returned ${response.status}`, open: true})
             }
 
             const data = await response.json()  
@@ -29,6 +30,7 @@ export default function ConfigMenu({ close }: ConfigMenuParam) {
             setConfigFile(data.config)
         } catch (error) {
             console.error("Failed to fetch config: ", error)
+            setError({message: "Failed to fetch config", open: true})
         }
     }
 
@@ -37,7 +39,7 @@ export default function ConfigMenu({ close }: ConfigMenuParam) {
             const response = await fetch("/api/wake_ups")
 
             if (!response.ok) {
-                throw new Error(`Http error ${response.status}`)
+                setError({message: `API returned ${response.status}`, open: true})
             }
 
             const data = await response.json()  
@@ -45,6 +47,7 @@ export default function ConfigMenu({ close }: ConfigMenuParam) {
             setWakeUpFile(data.wake_ups)
         } catch (error) {
             console.error("Failed to fetch wake ups: ", error)
+            setError({message: "Failed to fetch wake ups", open: true})
         }
     }
 
@@ -57,15 +60,15 @@ export default function ConfigMenu({ close }: ConfigMenuParam) {
             })
 
             if (!response.ok) {
-                throw new Error(`Http error: ${response.status}`)
+                setError({message: `API returned ${response.status}`, open: true})
             }
         } catch (error) {
             console.error("Failed to save config: ", error)
+            setError({message: "Failed to save config", open: true})
         }
     }
 
     const saveWakeUpChanges = async () => {
-        // add some kid of visibiliy
         if (stagedWakeUpChanges.filter((w) => w.type !== "trade" && w.type !== "analysis").length > 0) {
             return console.error("Type must be 'trade' or 'analysis'")
         }
@@ -78,10 +81,11 @@ export default function ConfigMenu({ close }: ConfigMenuParam) {
             })
 
             if (!response.ok) {
-                throw new Error(`Http error: ${response.status}`)
+                setError({message: `API returned ${response.status}`, open: true})
             }
         } catch (error) {
             console.error("Failed to save wake ups: ", error)
+            setError({message: "Failed to save wake ups", open: true})
         }
     }
 

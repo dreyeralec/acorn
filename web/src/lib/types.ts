@@ -12,3 +12,8 @@ export type WakeUp = {
     second: number
     type: string
 }
+
+export type ErrorState = {
+    open: boolean
+    message: string
+}
