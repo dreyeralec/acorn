@@ -17,3 +17,13 @@ export type ErrorState = {
     open: boolean
     message: string
 }
+
+export type Trade = {
+    id: number
+    ticker: string
+    quantity: number
+    price: number
+    action: "BUY" | "SELL"
+    performed: boolean
+    created: Date
+}

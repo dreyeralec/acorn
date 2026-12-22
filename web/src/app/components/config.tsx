@@ -2,7 +2,7 @@
 
 import Button, { styleType } from "./button"
 import { useState, useEffect } from "react"
-import { Config, ErrorState, WakeUp} from "@/src/lib/types"
+import { Config, ErrorState, WakeUp } from "@/src/lib/types"
 import ConfigCard from "./config-card"
 import WakeUpCard from "./wake-up-card"
 
