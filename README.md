@@ -1,7 +1,7 @@
 Acorn is a fully autonomous securities trading system using the IB Gateway from Interactive Brokers and ChatGPT as its brain.
 Acorn uses Telegram to interface with the user, allowing the user to control the system from anywhere.
 
-## Configuration - (config.yaml)
+## Configuration - (Use Web Interface)
 ```
   environment: ("container", "local") configure where acorn is being launched. This changes the host address for connecting to IB Gateway
   account_type: ("paper", "live") decides what account type to use
@@ -32,7 +32,7 @@ Model reviews portfolio performance, gives user an overview of how the portfolio
 - Acorn - facilitates API calls with OpenAI's API and the IB Gateway
 
 ## Environment File - (.env)
-Currently Acorn uses a .env file to inject credentials.
+Currently, Acorn uses a .env file to inject credentials.
 ```
     OPENAI_API_KEY: string API key available at https://openai.com/api/
     TELEGRAM_BOT_KEY: string key to provide programmatic access to your telegram bot. Available at https://core.telegram.org/bots/tutorial
@@ -40,7 +40,9 @@ Currently Acorn uses a .env file to inject credentials.
     TWS_PASSWORD: your interactive brokers password, needed in order to launch the ib-gateway image
 ```
 
-## In the future
-- Support for other AI models
-- Pipelines for providing real data to the model instead of relying on its web-search tool
-- Web interface inside **acorn** container to configure settings and provide dependency credentials currently stored in .env
+## Web Interface
+Acorn uses a web interface to modify configuration settings and view trade history.
+
+## How to Start
+Run ./acorn-start.sh in the /acorn directory to launch containers.
+Run ./acorn-start.sh -dev to run the local development version (requires starting IB Gateway manually).

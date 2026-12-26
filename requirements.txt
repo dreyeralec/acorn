@@ -3,6 +3,5 @@ openai
 pytest
 python-dotenv
 pandas
-pydantic
-PyYAML
 requests
+psycopg[binary,pool]
