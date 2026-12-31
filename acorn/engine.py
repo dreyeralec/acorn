@@ -12,6 +12,7 @@ from .adapter import get_account_portfolio_json, consume_queue
 from telegram.telegram import telegram_client
 from ib.gateway import connect_ib_gateway
 from .config import config
+from database.service import insert_trade
 
 logger = logging.getLogger(__name__)
 
@@ -222,7 +223,8 @@ def place_trade(symbol: str, action: str, quantity: int, order_type: str, limit_
     submit_order(contract, order)
     logger.info(f"Performed {action} on {symbol}")
     telegram_client.tel_notify(f"{action} {symbol} succeeded")
-
+    _ = insert_trade(symbol, quantity, -1 if limit_price == None else limit_price, action, True)
+ 
 
 def validate_lmt_MoE(contract: Contract, limit_price: float | None) -> bool:
     """Validate incoming limit_price from model.

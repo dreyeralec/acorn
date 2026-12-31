@@ -175,6 +175,8 @@ def test_place_trade():
         place_trade("AAPL", "BUY", 5, "LMT", get_mkt_price(c))
         mock_submit_order.assert_called_once()
         mock_tel_notify.assert_called_once()
+    with patch("database.service.insert_trade") as mock_insert_trade:
+        mock_insert_trade.assert_called_once()
 
 
 def test_valid_ticker():
